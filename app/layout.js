@@ -1,7 +1,7 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Preço Justo - Fórmula de Graham",
+  title: "TabNews - Em construção",
 };
 
 export default function RootLayout({ children }) {
