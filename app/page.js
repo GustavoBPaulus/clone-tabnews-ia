@@ -1,6 +1,8 @@
 import Confete from "./componentes/Confete";
 
-export const dynamic = "force-dynamic";
+// Regera a página estática no máximo a cada 60 segundos (ISR), em vez de
+// consultar a API do TabNews a cada requisição.
+export const revalidate = 60;
 
 const URL_TABNEWS = "https://www.tabnews.com.br";
 
@@ -8,7 +10,10 @@ async function buscarTotalDeConteudos() {
   try {
     const resposta = await fetch(
       `${URL_TABNEWS}/api/v1/contents?strategy=new&per_page=1`,
-      { cache: "no-store" },
+      {
+        next: { revalidate: 60 },
+        signal: AbortSignal.timeout(5000),
+      },
     );
     if (!resposta.ok) return null;
     const total = Number(resposta.headers.get("x-pagination-total-rows"));

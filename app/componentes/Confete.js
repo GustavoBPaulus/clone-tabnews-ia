@@ -1,17 +1,30 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import ReactConfetti from "react-confetti";
+import dynamic from "next/dynamic";
+
+// Carrega a biblioteca de confete sob demanda, fora do bundle inicial.
+const ReactConfetti = dynamic(() => import("react-confetti"), { ssr: false });
 
 export default function Confete() {
   const [dimensoes, setDimensoes] = useState(null);
 
   useEffect(() => {
-    const atualizar = () =>
-      setDimensoes({ largura: window.innerWidth, altura: window.innerHeight });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let quadro = null;
+    const atualizar = () => {
+      cancelAnimationFrame(quadro);
+      quadro = requestAnimationFrame(() =>
+        setDimensoes({ largura: window.innerWidth, altura: window.innerHeight }),
+      );
+    };
     atualizar();
     window.addEventListener("resize", atualizar);
-    return () => window.removeEventListener("resize", atualizar);
+    return () => {
+      cancelAnimationFrame(quadro);
+      window.removeEventListener("resize", atualizar);
+    };
   }, []);
 
   if (!dimensoes) return null;
