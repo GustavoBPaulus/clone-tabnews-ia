@@ -16,7 +16,10 @@ export default function Confete() {
     const atualizar = () => {
       cancelAnimationFrame(quadro);
       quadro = requestAnimationFrame(() =>
-        setDimensoes({ largura: window.innerWidth, altura: window.innerHeight }),
+        setDimensoes({
+          largura: window.innerWidth,
+          altura: window.innerHeight,
+        }),
       );
     };
     atualizar();
