@@ -30,7 +30,7 @@ export default async function Home() {
     <main>
       <Confete />
 
-      <h1>🚧 Em manutenção</h1>
+      <h1>🚧 Em construção</h1>
 
       <p className="frase">
         Estamos neste exato momento reconstruindo o TabNews, um lugar na
