@@ -8,7 +8,9 @@ describe("GET /", () => {
     const html = await resposta.text();
 
     expect(resposta.status).toBe(200);
-    expect(html).toContain("Em construção");
+    // Procura o texto no título principal da página, e não em qualquer
+    // lugar do HTML: o <title> da aba também contém "Em construção".
+    expect(html).toMatch(/<h1[^>]*>[^<]*Em construção[^<]*<\/h1>/);
   });
 });
 
