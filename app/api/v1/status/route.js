@@ -17,8 +17,7 @@ export async function GET() {
     updated_at: atualizadoEm,
     dependencies: {
       database: {
-        // Versão errada de propósito, para testar o CI.
-        version: resultadoDaVersao.rows[0].server_version.replace("19", "18"),
+        version: resultadoDaVersao.rows[0].server_version,
         max_connections: Number(
           resultadoDoMaximoDeConexoes.rows[0].max_connections,
         ),
