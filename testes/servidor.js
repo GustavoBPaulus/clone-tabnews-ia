@@ -40,6 +40,11 @@ function desligarServidor(servidor) {
 }
 
 export default async function configurarServidor({ provide }) {
+  // O `next start` roda em modo de produção e não lê o .env.development,
+  // então as credenciais do banco local são carregadas aqui e herdadas pelo
+  // processo do servidor.
+  process.loadEnvFile(".env.development");
+
   // Executa o binário do Next diretamente com o Node (sem npx), para que o
   // processo que recebe o sinal de desligamento seja o próprio servidor.
   const servidor = spawn(
