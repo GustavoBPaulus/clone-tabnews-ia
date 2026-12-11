@@ -18,3 +18,9 @@ describe("GET /api/v1/status", () => {
     expect(corpo.dependencies.database.opened_connections).toBe(1);
   });
 });
+
+describe("GET /api/v1/status sem expect", () => {
+  test("acessa a rota sem verificar nada (sem expect de propósito)", async () => {
+    await fetch(`${urlBase}/api/v1/status`);
+  });
+});
