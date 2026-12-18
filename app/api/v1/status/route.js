@@ -8,10 +8,10 @@ export async function GET() {
 
   const resultadoDaVersao = await consultar("SHOW server_version;");
   const resultadoDoMaximoDeConexoes = await consultar("SHOW max_connections;");
-  const resultadoDasConexoesAbertas = await consultar({
-    text: "SELECT count(*)::int AS total FROM pg_stat_activity WHERE datname = $1;",
-    values: [process.env.POSTGRES_DB],
-  });
+  // current_database() funciona tanto com DATABASE_URL quanto com POSTGRES_DB.
+  const resultadoDasConexoesAbertas = await consultar(
+    "SELECT count(*)::int AS total FROM pg_stat_activity WHERE datname = current_database();",
+  );
 
   return Response.json({
     updated_at: atualizadoEm,
